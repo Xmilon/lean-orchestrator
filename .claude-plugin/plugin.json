@@ -1,6 +1,6 @@
 {
   "name": "lean-orchestrator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Run big multi-step coding work on a tight usage budget: one cheap subagent at a time, brief files instead of long chats, evidence-backed checks, batched work, one test at the end.",
   "license": "MIT"
 }

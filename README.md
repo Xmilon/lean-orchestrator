@@ -42,11 +42,18 @@ As a plugin:
 /plugin install lean-orchestrator@lean-orchestrator
 ```
 
-Or copy `skills/lean-orchestrator/` into `~/.claude/skills/` (personal) or `.claude/skills/` (one project).
+Or copy both folders in `skills/` into `~/.claude/skills/` (personal) or `.claude/skills/` (one project).
 
 ## Use
 
-Say "use lean-orchestrator" or just "my usage drains fast, do this cheaper". Start from `skills/lean-orchestrator/templates/BRIEF.md`.
+Two slash commands (plugin skills show up as `/lean-orchestrator:<name>`; copied skills as `/<name>`):
+
+| Command | What it does |
+|---|---|
+| `/lean-orchestrator:lean-orchestrator <task>` | Starts working right away with the lean rules. Also loads by itself when you say things like "my usage drains fast, do this cheaper". |
+| `/lean-orchestrator:lean-orchestrator-plan <task>` | Plans first: cheap check pass, `BRIEF.md` with batches and the end test, up to 3 questions. Stops. On your OK it runs the plan with the lean rules. Only runs when you type it. |
+
+Continue later in a fresh session with: "read BRIEF.md and continue".
 
 ## License
 

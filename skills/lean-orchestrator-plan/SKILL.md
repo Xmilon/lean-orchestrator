@@ -1,0 +1,37 @@
+---
+name: lean-orchestrator-plan
+description: Plan-first variant of lean-orchestrator. Writes the brief and batch plan, asks only the questions that change it, then stops for the user's OK; after the OK it runs the plan with the lean-orchestrator rules. Use when the user types /lean-orchestrator-plan or asks to "plan it first, then do it cheaply".
+argument-hint: "<task to plan>"
+disable-model-invocation: true
+---
+
+# Lean orchestrator: plan first
+
+Task: $ARGUMENTS
+
+Follow the rules of the `lean-orchestrator` skill (roles, brief file, evidence for "missing", batches, one test at the end, no polling). This variant adds a hard stop between planning and doing.
+
+## Phase 1: plan (cheap, no changes)
+
+1. Read only what the plan needs: the project's own rules (README, CLAUDE.md, contributing notes), the files the task names. Delegate wide searches to one Haiku subagent; don't read the codebase yourself.
+2. If the task is a list of gaps/items: run the cheap check pass now (read-only), with evidence for every "missing" claim, and re-check those claims. Plans built on unchecked "missing" items waste most of their budget.
+3. Write `BRIEF.md` next to the work (template in the `lean-orchestrator` skill: `templates/BRIEF.md`) with:
+   - goal and "done when"
+   - the checklist table, filled
+   - batches: what each touches, which model runs it, what it checks (compile + affected unit tests)
+   - the single end test and what it proves
+   - what is out of scope or deferred, and why
+   - public or irreversible actions the plan contains (pushes, PRs, releases, messages to others)
+4. Ask questions only when the answer changes the plan (scope, a real either/or, a public action). At most 3, each with a recommended default. Everything else: pick the default and write it into the brief.
+5. Show the user a short plan summary (batches in one line each, the end test, the questions) and **stop**. Do not edit project files, commit, push or start workers yet.
+
+## Phase 2: do (after the user's OK)
+
+The user's OK (or their answers) is the go-ahead for everything in the brief, including the public actions listed there. Anything new that comes up and is public, irreversible or out of scope still needs a fresh OK.
+
+1. Write the user's answers into the brief.
+2. Run the batches with the `lean-orchestrator` rules: one subagent at a time, Haiku for mechanical work, Sonnet for code; Status updated after each batch.
+3. Run the end test once; one fix batch for what it finds.
+4. Report: what landed (commit/PR ids), the test result, what is open. Short.
+
+If the chat gets long between phases, update the brief and continue in a fresh session: "read BRIEF.md and continue (phase 2)".
