@@ -1,6 +1,6 @@
 ---
-name: lean-orchestrator-plan
-description: Plan-first variant of lean-orchestrator. Writes the brief and batch plan, asks only the questions that change it, then stops for the user's OK; after the OK it runs the plan with the lean-orchestrator rules. Use when the user types /lean-orchestrator-plan or asks to "plan it first, then do it cheaply".
+name: plan
+description: Plan-first variant of lean (go). Writes the brief and batch plan, asks only the questions that change it, then stops for the user's OK; after the OK it runs the plan with the lean rules. Use when the user types /lean:plan or asks to "plan it first, then do it cheaply".
 argument-hint: "<task to plan>"
 disable-model-invocation: true
 ---
@@ -9,13 +9,13 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS
 
-Follow the rules of the `lean-orchestrator` skill (roles, brief file, evidence for "missing", batches, one test at the end, no polling). This variant adds a hard stop between planning and doing.
+Follow the rules of the `go` skill in this plugin (roles, brief file, evidence for "missing", batches, one test at the end, no polling). This variant adds a hard stop between planning and doing.
 
 ## Phase 1: plan (cheap, no changes)
 
 1. Read only what the plan needs: the project's own rules (README, CLAUDE.md, contributing notes), the files the task names. Delegate wide searches to one Haiku subagent; don't read the codebase yourself.
 2. If the task is a list of gaps/items: run the cheap check pass now (read-only), with evidence for every "missing" claim, and re-check those claims. Plans built on unchecked "missing" items waste most of their budget.
-3. Write `BRIEF.md` next to the work (template in the `lean-orchestrator` skill: `templates/BRIEF.md`) with:
+3. Write `BRIEF.md` next to the work (template: the `go` skill's `templates/BRIEF.md`) with:
    - goal and "done when"
    - the checklist table, filled
    - batches: what each touches, which model runs it, what it checks (compile + affected unit tests)
@@ -30,7 +30,7 @@ Follow the rules of the `lean-orchestrator` skill (roles, brief file, evidence f
 The user's OK (or their answers) is the go-ahead for everything in the brief, including the public actions listed there. Anything new that comes up and is public, irreversible or out of scope still needs a fresh OK.
 
 1. Write the user's answers into the brief.
-2. Run the batches with the `lean-orchestrator` rules: one subagent at a time, Haiku for mechanical work, Sonnet for code; Status updated after each batch.
+2. Run the batches with the `go` skill's rules: one subagent at a time, Haiku for mechanical work, Sonnet for code; Status updated after each batch.
 3. Run the end test once; one fix batch for what it finds.
 4. Report: what landed (commit/PR ids), the test result, what is open. Short.
 

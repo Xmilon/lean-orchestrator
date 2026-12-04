@@ -3,7 +3,7 @@
   "owner": { "name": "Xmilon" },
   "plugins": [
     {
-      "name": "lean-orchestrator",
+      "name": "lean",
       "source": "./",
       "description": "Run big multi-step coding work on a tight usage budget."
     }

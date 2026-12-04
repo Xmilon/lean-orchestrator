@@ -1,14 +1,14 @@
 ---
-name: lean-orchestrator
+name: go
 description: Run big multi-step coding work (ports, refactors, API audits, test passes) on a tight usage budget. The main session plans, reviews and talks; one cheap subagent at a time does the work; a brief file carries state between fresh sessions; checks are cheap and batched, tests run once per batch. Use when the user says their usage drains fast, asks to "do it faster/cheaper", runs long sessions with many agents, or starts work that will span several phases or sessions.
 argument-hint: "<task>"
 ---
 
-# Lean orchestrator
+# Lean orchestrator: go
 
-Task (if given with /lean-orchestrator): $ARGUMENTS
+Task (if given with /lean:go): $ARGUMENTS
 
-Want a plan and an OK step before any change? Use `/lean-orchestrator-plan` instead.
+Want a plan and an OK step before any change? Use `/lean:plan` instead.
 
 Spend tokens where judgement is needed. Everything else goes to the cheapest worker that can do it, once.
 
