@@ -11,6 +11,28 @@ Born from a long mod-porting project where usage drained in hours. These habits 
 - **No idle spending.** No polling, no re-armed monitors, capped builds, caches cleaned.
 - **Short briefs, short reports, cheap reviews.**
 
+## Results (one real project, not a benchmark)
+
+A long Rust mod-porting project on a Claude Pro plan, same work before and after these rules:
+
+| | Before | After |
+|---|---|---|
+| Usage feel (owner's estimate, not measured) | drained in hours | about **50% fewer tokens** for comparable work |
+| 5-hour limit | hit twice in one day with 3 parallel agents + idle monitors | one full phase (audit + 10 fixes + 1 PR + in-game test) at **53%** of the window |
+| API-gap audit | 14 "missing" APIs reported by a cheap pass | after the evidence re-check: **1** truly missing (13 already existed, were claimed by others, or were bugs on our side) → 1 PR instead of 4 |
+| Test passes | per item | one representative per mechanism; 113 spells covered by ~20 checks |
+
+The biggest single saving was the re-check of "missing" claims: it removed most of the planned code.
+
+## How it works
+
+The skill is instructions, not code. When it loads, Claude:
+1. Writes a brief file (goal, rules, checklist, Status) instead of keeping state in the chat.
+2. Sends a cheap read-only pass to fill the checklist, then re-checks every "missing" item with evidence.
+3. Cuts the work into batches and runs one subagent at a time (Haiku for mechanical, Sonnet for code); each batch only compiles and runs its own unit tests.
+4. Runs the expensive test once at the end and fixes what it finds in one batch.
+5. Moves to a fresh session ("read BRIEF.md and continue") when the chat gets long, instead of dragging the history along.
+
 ## Install
 
 As a plugin:
