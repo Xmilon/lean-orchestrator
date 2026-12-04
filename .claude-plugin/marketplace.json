@@ -1,0 +1,11 @@
+{
+  "name": "lean-orchestrator",
+  "owner": { "name": "Xmilon" },
+  "plugins": [
+    {
+      "name": "lean-orchestrator",
+      "source": "./",
+      "description": "Run big multi-step coding work on a tight usage budget."
+    }
+  ]
+}
