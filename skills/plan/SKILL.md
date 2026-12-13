@@ -18,12 +18,14 @@ Follow the rules of the `go` skill in this plugin (roles, brief file, evidence f
 3. Write `BRIEF.md` next to the work (template: the `go` skill's `templates/BRIEF.md`) with:
    - goal and "done when"
    - the checklist table, filled
-   - batches: what each touches, which model runs it, what it checks (compile + affected unit tests)
-   - the single end test and what it proves
+   - batches: exact files each touches, which model runs it, what it checks (compile + affected unit tests), one commit each
+   - the smoke check every session runs first, and the single end test and what it proves
    - what is out of scope or deferred, and why
    - public or irreversible actions the plan contains (pushes, PRs, releases, messages to others)
-4. Ask questions only when the answer changes the plan (scope, a real either/or, a public action). At most 3, each with a recommended default. Everything else: pick the default and write it into the brief.
-5. Show the user a short plan summary (batches in one line each, the end test, the questions) and **stop**. Do not edit project files, commit, push or start workers yet.
+4. If the plan hinges on a hard, costly-to-reverse decision with no clear answer, or the user asked for it: settle it first with the `council` skill, then plan on its decision.
+5. Ask questions only when the answer changes the plan (scope, a real either/or, a public action). At most 3, each with a recommended default. Everything else: pick the default and write it into the brief.
+6. The plan is where the user's review has the most leverage (one bad plan line becomes many bad code lines), so make it precise and checkable.
+7. Show the user a short plan summary (batches in one line each, the end test, the questions) and **stop**. Do not edit project files, commit, push or start workers yet.
 
 ## Phase 2: do (after the user's OK)
 
