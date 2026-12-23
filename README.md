@@ -51,7 +51,7 @@ Three slash commands:
 | Command | What it does |
 |---|---|
 | `/lean:go <task>` | Starts working right away with the lean rules. Also loads by itself when you say things like "my usage drains fast, do this cheaper". |
-| `/lean:council <question>` | For hard decisions: 3-5 subagents with different roles and personalities (skeptic, pragmatist, architect, ...) give independent positions, debate in `COUNCIL.md`, and the main chat asks you their questions. Ends with a decision and the dissent. Also loads by itself for complex either/or calls. |
+| `/lean:council <question>` | For hard decisions: 4-6 subagents with different roles and personalities (always a skeptic, a pragmatist and a researcher, plus architect, ...) give independent positions, the researcher verifies the facts, they debate in `COUNCIL.md`, and the main chat asks you their questions. Ends with a decision, the dissent, and what stayed unknown. Also loads by itself for complex either/or calls. |
 | `/lean:plan <task>` | Plans first: cheap check pass, `BRIEF.md` with batches and the end test, up to 3 questions. Stops. On your OK it runs the plan with the lean rules. Only runs when you type it. |
 
 Continue later in a fresh session with: "read BRIEF.md and continue".

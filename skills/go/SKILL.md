@@ -116,7 +116,7 @@ Short and complete. Vague one-liners make workers duplicate each other or wander
 
 Stop and ask the user only for: public/irreversible actions they have not already ordered, scope changes, and real either/or choices. Everything else: pick the sensible default, say it in one line, keep going. A worker waiting on a question it could answer itself is pure waste. The plan is where the user's review has the most leverage: for big work use `/lean:plan`.
 
-Hard, costly-to-reverse decision with no clear answer (architecture, data model, big either/or), or the user asks for one: run `/lean:council` (3 role-played Sonnet members debate in `COUNCIL.md`, the main session chairs and relays questions). Not for routine calls.
+Hard, costly-to-reverse decision with no clear answer (architecture, data model, big either/or), or the user asks for one: run `/lean:council` (4-6 role-played Sonnet members, one of them a fact-checking Researcher, debate in `COUNCIL.md`; the main session chairs and relays questions). Not for routine calls.
 
 ## 12. Reply style
 
