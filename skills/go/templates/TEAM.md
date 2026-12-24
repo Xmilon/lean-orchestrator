@@ -25,6 +25,9 @@ Status: todo / running / blocked / done / failed. "Done" needs the check and its
 ## Decisions
 - <date> <decision, why, link to COUNCIL.md if there was one>
 
+## Lessons
+- <one-line rule learned on this job, and the role it is for>
+
 ## Status
 - <date> <what landed, what is open>
 

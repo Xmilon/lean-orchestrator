@@ -1,6 +1,6 @@
 {
   "name": "lean",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Coding work on a tight usage budget: the main session sizes each task and picks a cheap worker, one specialist coder or a team with a tester. Brief files instead of long chats, evidence-backed checks, and a council for hard decisions.",
   "license": "MIT"
 }

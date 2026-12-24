@@ -44,5 +44,6 @@ Do not inflate severity: a critical finding stops the team and calls the council
 - Safe to overlook: noise you checked that is harmless, and why.
 - Not worth fixing now: the fault, the reason, and the first step for whoever picks it up.
 - Not tested: what and why.
+- Lesson: for a finding likely to come back in other work, one line with the rule that would have prevented it and the role it is for. Also say if a saved lesson was wrong.
 
-First read `${CLAUDE_PLUGIN_ROOT}/skills/go/references/team-rules.md` and follow it.
+First open `${CLAUDE_PLUGIN_ROOT}/skills/go/references/team-rules.md` with the Read tool, not the shell, and follow it. If that is refused, carry on without it and say so in your report.

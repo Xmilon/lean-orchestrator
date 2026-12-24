@@ -13,7 +13,7 @@ Follow the rules of the `go` skill in this plugin (roles, brief file, evidence f
 
 ## Phase 1: plan (cheap, no changes)
 
-1. Read only what the plan needs: the project's own rules (README, CLAUDE.md, contributing notes), the files the task names. Delegate wide searches to one Haiku subagent; don't read the codebase yourself.
+1. Read the saved lessons for the lead (`go` skill, section 10), then only what the plan needs: the project's own rules (README, CLAUDE.md, contributing notes), the files the task names. Delegate wide searches to one Haiku subagent; don't read the codebase yourself.
 2. If the task is a list of gaps/items: run the cheap check pass now (read-only), with evidence for every "missing" claim, and re-check those claims. Plans built on unchecked "missing" items waste most of their budget.
 3. Write `BRIEF.md` next to the work (template: the `go` skill's `templates/BRIEF.md`) with:
    - goal and "done when"

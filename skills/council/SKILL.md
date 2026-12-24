@@ -121,6 +121,7 @@ Then append one Status line to the brief and shut the council down: no member ke
 ## Rules
 
 - Positions need evidence or an "assumption" label. Only facts the Researcher marked VERIFIED are stated as fact in the decision. Votes don't count; arguments do.
+- Read `~/.lean/lessons/council.md` before framing, if it exists. When an earlier council decision turned out wrong, save why there (format and rules: the `go` skill, section 10).
 - Members stay read-only. Prototypes or measurements, if needed, are a normal `go` worker batch the chair orders, then shared with the council.
 - No polling: round 1 returns via completion notifications.
 - Agent teams (if enabled) let members message each other directly, but cost more (each teammate is a full session). Default to subagents + `COUNCIL.md`.

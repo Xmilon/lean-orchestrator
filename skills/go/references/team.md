@@ -49,7 +49,8 @@ You own: <files>. Do not touch anything else.
 Contract with other tasks: <types, endpoints, formats, or "none">.
 Running beside you: <task id, role, agent id, files, or "nobody">.
 May run the full build: <yes / no, use the light check only>.
-Project rules: <what applies>. Report in at most 15 lines.
+Project rules: <what applies>. Lessons from earlier jobs: <those that fit, or leave out>.
+Report in at most 15 lines.
 ```
 
 - **One heavy build at a time.** One coder per wave may run the full build; the others use a light check (typecheck, lint, a single test).
@@ -96,6 +97,8 @@ At the end of every job, and before stopping early, update the "Project log" sec
 - Only real entries. A section with nothing to say is left out.
 - **An unfixed security hole never goes into a public README** or any public file, nor do secrets or private data. Put it in the untracked `TEAM.md`, tell the user, and ask how they want it reported.
 - No README: create a short one. A repo owned by someone else: keep the log in `TEAM.md` and ask first.
+
+Then save the lessons (`SKILL.md`, section 10).
 
 ## 8. Report to the user
 

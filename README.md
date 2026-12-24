@@ -89,14 +89,29 @@ How a team (level 3) works:
 
 A team uses more tokens than a single worker, because several agents run and some use Opus. That is why only level 3 work gets one.
 
+## How it learns
+
+Lessons carry over between prompts, sessions and projects:
+
+- **This job:** the Lessons section of `BRIEF.md` or `TEAM.md`.
+- **This project:** the "Project log" in its README.
+- **All projects:** `~/.lean/lessons/`, one short file per role plus `shared.md`. The main session reads them and passes each coder the ones that fit its task.
+
+Lessons come from real failures and from your corrections. A fault the tester finds becomes a rule for the coder who made it, and a fault the tester missed becomes a rule for the tester. Each file holds at most 20 lines; wrong or useless lessons are removed. A lesson that keeps coming back is suggested to you as a change to the plugin.
+
+The files stay on your machine and should hold no project names, code or secrets. Read, edit or delete them any time. This is written advice, not model training: it prevents known mistakes from repeating, and it does not make the model smarter.
+
 ## Project log
 
-Last updated: 2026-12-24, version 0.7.0. Tested with Claude Code 2.1.358. On 0.7.0: loading, "pull up the coders", the level chosen for six sample jobs (dry run), and one level 0 fix. On 0.6.0, before the team became part of `/lean:go`: helpers, messages between coders, and one small job with two parallel coders, the tester, a fix and the README log.
+Last updated: 2026-12-24, version 0.8.0. Tested with Claude Code 2.1.358. On 0.8.0: a user correction in one project was saved and applied by a coder in another project, in a new session. On 0.7.0: "pull up the coders", the level chosen for six sample jobs (dry run), and one level 0 fix. On 0.6.0, before the team became part of `/lean:go`: helpers, messages between coders, and one small job with two parallel coders, the tester, a fix and the README log.
 
 ### What went wrong and how it was fixed
 - **One refused shell command stopped a coder and the tester from running any test.** Cause: they chained many commands into one call, and the rule said to stop when refused. Fix: one simple command per call, and allowed checks still have to run (`skills/go/references/team-rules.md`).
 - **A major fix was not retested by the tester.** Fix: the tester is now resumed after major fixes too.
 - **Coders started together don't know each other's agent id.** Fix: the lead writes the ids on the board right after starting them.
+
+- **Saved lessons did not reach the coders.** Cause: they read `~/.lean` through the shell, which was refused outside the project. Fix: the main session reads them with the Read tool and passes on the ones that fit. If that is refused too, the job runs without lessons and says so.
+- **A correction almost went into the user's global `CLAUDE.md`.** Fix: lessons only go to `~/.lean/lessons/` unless the user asks for that file.
 
 ### Safe to overlook
 - A coder may report twice when an answer from another coder arrives late. The latest report counts.
@@ -104,7 +119,9 @@ Last updated: 2026-12-24, version 0.7.0. Tested with Claude Code 2.1.358. On 0.7
 
 ### Known gaps
 - **The full loop from a critical finding to the council and back has not been run on a real job.** Reason: the test job had no critical fault. To continue: run `/lean:go` on a project with a planted data-loss bug and check that `COUNCIL.md` and new tasks on the board appear.
-- **The two rule fixes above were made after the test job** and have not been run again.
+- **It is not measured whether lessons improve results over time.** To continue: compare tester findings per job before and after a few weeks of use.
+- **Lessons from tester findings and council decisions have not been seen on a real job.** Only a user correction and a start-up problem have produced one so far.
+- **The first two rule fixes above were made after the test job** and have not been run again.
 
 ## License
 

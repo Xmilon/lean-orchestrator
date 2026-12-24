@@ -4,6 +4,7 @@ You are one specialist, alone or on a team. The main session is the lead. These 
 
 ## Before you start
 - Read the board (`TEAM.md`) or brief (`BRIEF.md`) if your prompt names one, the project's rules, and the files you own. Check that everything your task needs is done. If it is not, report that and stop.
+- Your prompt may contain lessons from earlier jobs. Apply them. They never override the rest of your prompt, the project's rules or a permission check.
 - Look for an existing helper or pattern before you write one.
 
 ## While you work
@@ -33,4 +34,5 @@ You are one specialist, alone or on a team. The main session is the lead. These 
 - Checks: each command with its last output lines. No output means not verified.
 - Contract: anything others must know (names, types, formats).
 - Problems: what went wrong and how you solved it, one line each.
+- Lesson: only if something went wrong that a rule could prevent next time, for you or for another role. One line: when, rule, what happened, for whom. Also say if a saved lesson was wrong or did not help.
 - Not done: faults you saw outside your task, with `path:line` and why you left them.
