@@ -1,6 +1,6 @@
 ---
 name: go
-description: Run big multi-step coding work (ports, refactors, API audits, test passes) on a tight usage budget. The main session plans, reviews and talks; one cheap subagent at a time does the work; a brief file carries state between fresh sessions; checks are cheap and batched, tests run once per batch. Use when the user says their usage drains fast, asks to "do it faster/cheaper", runs long sessions with many agents, or starts work that will span several phases or sessions.
+description: Do coding work with the right worker for each task, on a tight usage budget. The main session plans, reviews and decides how much attention each task deserves - a cheap worker, one specialist coder (core, backend, data, ui, rendering, performance, security, systems), or a team with a tester and the council for critical findings. Use when the user says "pull up the coders", "pull up the programmers" or "lean programmer", says their usage drains fast, asks to "do it faster/cheaper", or starts work that spans several phases, specialists or sessions. For a decision without coding use council.
 argument-hint: "<task>"
 ---
 
@@ -10,11 +10,13 @@ Task (if given with /lean:go): $ARGUMENTS
 
 Want a plan and an OK step before any change? Use `/lean:plan` instead.
 
-Spend tokens where judgement is needed. Everything else goes to the cheapest worker that can do it, once.
+No task given and none clear from the chat? Ask for it in one line.
+
+The main session decides where the tokens go. Spend them where a mistake is expensive or judgement is needed. Everything else goes to the cheapest worker that can do it, once.
 
 ## Core rules (keep these even after compaction)
 
-1. One worker at a time, cheapest model that can do it. Parallel only for the exceptions in section 1.
+1. Size every task first (section 1): the right specialist, the cheapest model that can do it, no more workers than needed. One at a time unless team mode applies.
 2. State lives in the brief file. The chat is disposable.
 3. Every "MISSING" or "done" claim carries evidence: searches run, or command + output.
 4. Batch the work; compile + affected tests per batch; expensive tests once at the end.
@@ -24,22 +26,46 @@ Spend tokens where judgement is needed. Everything else goes to the cheapest wor
 ## 1. Roles and model routing
 
 - **Main session = orchestrator.** Plans, writes briefs, reviews results, talks to the user. It does not grep a codebase, read build logs or drive a game/app itself unless the job is a few tool calls.
-- **Workers = subagents.** ONE at a time by default. Pick the cheapest model that can do the job:
+- **Size the job.** Judge each task on what a mistake would cost, how unclear it is, and how many specialties it needs. Pick the lowest level that is safe:
+  | Level | When | Who |
+  |---|---|---|
+  | 0 | a few tool calls settle it | main session, no worker |
+  | 1 | mechanical or well specified | one Haiku worker, or one Sonnet coder |
+  | 2 | one specialty, real judgement | that one specialist; its own check is enough |
+  | 3 | specialties that depend on each other or should run side by side, or a mistake is costly (security, user data, a release) | read `references/team.md`: board, coders in order or in parallel, tester, council on critical findings |
+
+  Levels are per task: one job can have a level 3 migration and a level 1 rename. Move up when a worker fails twice or finds something worse than expected; move down when the hard part is done. "Pull up the coders" asks for specialists, not for all of them: still call only those the job needs, and say who and why in one line. If the user names a coder, a model or a size, use it.
+- **Specialists** (`subagent_type`), also for a single task:
+  | Agent type | Owns | Default model |
+  |---|---|---|
+  | `lean:core-coder` | features, logic, refactors, anything without a better owner | Sonnet |
+  | `lean:backend-coder` | servers, APIs, network, jobs, integrations | Sonnet |
+  | `lean:data-coder` | schemas, migrations, storage, parsers, file formats | Sonnet |
+  | `lean:ui-coder` | screens, layout, input, accessibility | Sonnet |
+  | `lean:rendering-coder` | graphics, shaders, GPU, frame pipeline | Opus |
+  | `lean:performance-coder` | speed, memory, startup, battery | Opus |
+  | `lean:security-coder` | auth, secrets, crypto, untrusted input, permissions | Opus |
+  | `lean:systems-coder` | concurrency, FFI, native and platform code, builds, CI, packaging | Opus |
+  | `lean:tester` | proving the work, finding faults | Sonnet |
+
+  Override with the `model` parameter. Down to Sonnet for a small, well-specified task of an Opus coder. Up to Opus for subtle logic, a cause nobody has found, data loss at stake, or a Sonnet coder that failed twice; for the tester when the work touches security, data migration or concurrency. If these agent types are missing, use `general-purpose` with the matching file from the plugin's `agents/` folder and set the model yourself.
+- **Other workers** (no specialist needed):
   | Job | Model | Notes |
   |---|---|---|
   | grep, inventory, "does X exist", renames, merges, mechanical edits, data generation | Haiku | low effort; read-only tools (`Read, Grep, Glob`) for checks |
-  | writing or fixing real code, driving a test harness, debugging | Sonnet | |
+  | writing or fixing real code, debugging | a specialist from the table above | |
+  | driving a test harness | Sonnet, or `lean:tester` when it must also judge the result | |
   | reviewing a diff | Sonnet, read-only tools | "bugs only, skip style" |
   | architecture calls, reviewing a risky diff | main session | |
-  Set the model on every spawn (`model` param, or agent frontmatter `model: haiku`). Unset, a worker inherits the main session's (expensive) model.
-- **Parallel is the exception.** Anthropic measured multi-agent runs at ~15x a chat's tokens and agent teams at ~7x a normal session; coding has few truly independent parts. Run 2-4 workers at once only when ALL hold: read-only or disjoint files, no worker needs another's result, and the wait matters to the user. Never two builds at once.
+  Set the model on every spawn that isn't a `lean:*` agent (those have a default). Unset, a worker inherits the main session's (expensive) model.
+- **Parallel is the exception** (coders side by side: team mode only). Anthropic measured multi-agent runs at ~15x a chat's tokens and agent teams at ~7x a normal session; coding has few truly independent parts. Run 2-4 workers at once only when ALL hold: read-only or disjoint files, no worker needs another's result, and the wait matters to the user. Never two builds at once.
 - **Resume, don't restart.** A worker killed by a rate limit or crash keeps its transcript: message it to continue (use `general-purpose` or a named agent for work you may resume). A new agent re-reads everything.
 - **Reuse the agent that has context** for follow-ups on the same files (a quick "now also verify X" costs far less than a fresh brief).
 - **Fresh worker vs fork.** Default: fresh worker + short brief (smallest context). Fork only while the chat is short and a brief would retell most of it; a fork shares the parent's prompt cache.
 
 ## 2. Size the job before you spawn
 
-- Scale to the job. Simple fact check: one Haiku worker, ~3-10 tool calls. A batch of code: one Sonnet worker. Don't spawn for something the main session settles in 2-3 tool calls.
+- Scale to the job. Simple fact check: one Haiku worker, ~3-10 tool calls. A batch of code: one coder. Don't spawn for something the main session settles in 2-3 tool calls.
 - One worker = one batch with one "done when". If you can't state "done when" in one line, split the job.
 - Cap runaway workers: give a tool-call budget in the brief, or `maxTurns` on the agent definition. A capped worker returns partial results you can resume.
 - Wide output (logs, test runs, search dumps) goes to a worker or a file, never into the main chat.
@@ -118,7 +144,7 @@ Stop and ask the user only for: public/irreversible actions they have not alread
 
 Hard, costly-to-reverse decision with no clear answer (architecture, data model, big either/or), or the user asks for one: run `/lean:council` (4-6 role-played Sonnet members, one of them a fact-checking Researcher, debate in `COUNCIL.md`; the main session chairs and relays questions). Not for routine calls.
 
-Work that needs several specialists (security, performance, rendering, ...), or the user asks for the coders or programmers: use `/lean:programmers`. It allows parallel coders under its own rules.
+At the end of a job that hit real problems, or left known faults open, update the "Project log" in the project's README (team mode, section 7: `references/team.md`), at every level. Unfixed security holes never go into a public file.
 
 ## 12. Reply style
 
@@ -129,7 +155,7 @@ Terse. Answer first. Status updates in one or two lines. No recaps of what the u
 1. Copy `templates/BRIEF.md` next to the work; fill goal, rules, smoke check, checklist.
 2. Cheap check pass (Haiku, read-only) fills the table, with evidence for every MISSING.
 3. Re-check MISSING items, then cut batches.
-4. One worker per batch: compile + unit tests only, commit, Status updated.
+4. Size each batch (section 1), then one worker per batch: compile + unit tests only, commit, Status updated.
 5. One end test (as a user would). One fix batch.
 6. Fresh session whenever the chat gets long: "read BRIEF.md and continue".
 

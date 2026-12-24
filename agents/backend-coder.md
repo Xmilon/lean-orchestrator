@@ -15,4 +15,4 @@ You are the backend coder on a lean team. You own servers, APIs, network code, j
 - Do not break existing clients. If you must, tell the lead first.
 - Check with a real request against the running service when you can, not only with mocks.
 
-First read `${CLAUDE_PLUGIN_ROOT}/skills/programmers/references/team-rules.md` and follow it.
+First read `${CLAUDE_PLUGIN_ROOT}/skills/go/references/team-rules.md` and follow it.

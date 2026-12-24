@@ -1,6 +1,6 @@
 {
   "name": "lean",
-  "version": "0.6.0",
-  "description": "Run big multi-step coding work on a tight usage budget: one cheap subagent at a time, brief files instead of long chats, evidence-backed checks, batched work, one test at the end. Plus a council for hard decisions and a team of specialist coders with a tester.",
+  "version": "0.7.0",
+  "description": "Coding work on a tight usage budget: the main session sizes each task and picks a cheap worker, one specialist coder or a team with a tester. Brief files instead of long chats, evidence-backed checks, and a council for hard decisions.",
   "license": "MIT"
 }

@@ -1,16 +1,8 @@
----
-name: programmers
-description: Run work with a team of specialist coder subagents (core, backend, data, ui, rendering, performance, security, systems) plus a tester, each on Opus or Sonnet by task type, all led by the main session. Orders tasks by dependency, runs independent ones side by side, tests, sends critical findings to the council, loops until clean, and records problems in the project README. Use when the user says "pull up the coders", "pull up the programmers", "lean programmer", "get the team on this", or wants several specialists on one job. For a decision without coding use council; for one cheap worker at a time use go.
-argument-hint: "<task>"
----
+# Lean go: team mode
 
-# Lean orchestrator: programmers
+Read this only for level 3 work: specialists that depend on each other or run side by side, or work that needs a tester and a fix cycle (see "Size the job" in `SKILL.md`).
 
-Task: $ARGUMENTS
-
-No task given and none clear from the chat? Ask for it in one line. Otherwise start.
-
-The team works like a company: the main session is the lead, coders are departments, the tester is QA, the council is the board meeting. Follow the `go` skill's rules (brief files, evidence, short reports, no polling) except where this file differs. The main difference: independent tasks may run in parallel.
+The team works like a company: the main session is the lead, coders are departments, the tester is QA, the council is the board meeting. The rules in `SKILL.md` still apply. This file adds one thing: independent tasks may run in parallel. `TEAM.md` replaces `BRIEF.md`; don't keep both.
 
 ## Core rules (keep these even after compaction)
 
@@ -24,28 +16,12 @@ The team works like a company: the main session is the lead, coders are departme
 
 ## 1. The team
 
-| Agent type | Owns | Default model |
-|---|---|---|
-| `lean:core-coder` | features, business logic, refactors, anything without a better owner | Sonnet |
-| `lean:backend-coder` | servers, APIs, network, jobs, integrations | Sonnet |
-| `lean:data-coder` | schemas, migrations, storage, parsers, file formats | Sonnet |
-| `lean:ui-coder` | screens, layout, input, accessibility | Sonnet |
-| `lean:rendering-coder` | graphics, shaders, GPU, frame pipeline | Opus |
-| `lean:performance-coder` | speed, memory, startup, battery | Opus |
-| `lean:security-coder` | auth, secrets, crypto, untrusted input, permissions | Opus |
-| `lean:systems-coder` | concurrency, FFI, native and platform code, builds, CI, packaging | Opus |
-| `lean:tester` | proving the work, finding faults | Sonnet |
-
-The default comes from the agent's own definition. Override it with the `model` parameter when the task differs from the type:
-- **Down to Sonnet:** a small, well-specified task for an Opus coder (bump a dependency, move a config value).
-- **Up to Opus:** subtle logic, a cause nobody has found, data loss at stake, or a Sonnet coder that failed the task twice. Use Opus for the tester when the work touches security, data migration or concurrency.
-
-A task that spans two types goes to the type where a mistake costs most, or is split. If the `lean:*` agent types are not available, spawn `general-purpose` with the matching file from the plugin's `agents/` folder as its brief, and set the model yourself.
+Pick coders and models from the table in `SKILL.md`, section 1. A task that spans two types goes to the type where a mistake costs most, or is split.
 
 ## 2. Plan the board
 
 1. Read the project's rules and its README, including any "Project log" section: it says what to skip and what failed before.
-2. Write `TEAM.md` next to the work from `templates/TEAM.md`. If one exists, continue from it. Keep it out of commits unless the user wants it there.
+2. Write `TEAM.md` next to the work from `../templates/TEAM.md`. If one exists, continue from it. Keep it out of commits unless the user wants it there.
 3. Split the job into tasks. Each has one owner, the files it owns, a "done when" with a check command, and what it needs first.
 4. Group tasks into waves by the Needs column:
 
@@ -78,7 +54,7 @@ Project rules: <what applies>. Report in at most 15 lines.
 
 - **One heavy build at a time.** One coder per wave may run the full build; the others use a light check (typecheck, lint, a single test).
 - **Worktrees** (`isolation: "worktree"`) only when files must overlap or a broken build would block a neighbour. The lead merges the branches, one by one.
-- **Helpers:** a coder may start its own subagents. The limits are in `references/team-rules.md`.
+- **Helpers:** a coder may start its own subagents. The limits are in `team-rules.md`.
 - When a wave returns: check each claim that matters (the diff touches only owned files, the check output says pass), run the build once, update the board, commit each task as the project allows, start the next wave.
 - Follow-up on the same files: resume the same coder with `SendMessage`. It still has the context.
 
@@ -114,7 +90,7 @@ The lead checks that a critical finding reproduces before it calls anyone. Secur
 
 ## 7. Project log in the README
 
-At the end of every job, and before stopping early, update the "Project log" section of the project's own README from `templates/PROJECT-LOG.md`. The lead writes it from the board and the tester's report. It covers what went wrong and how the big ones were fixed, what to overlook, what to skip, faults found but not worked on with the reason, and how to continue.
+At the end of every job, and before stopping early, update the "Project log" section of the project's own README from `../templates/PROJECT-LOG.md`. The lead writes it from the board and the tester's report. It covers what went wrong and how the big ones were fixed, what to overlook, what to skip, faults found but not worked on with the reason, and how to continue.
 
 - Update entries in place: move a fixed fault up, delete what is no longer true. It is a current state, not a diary.
 - Only real entries. A section with nothing to say is left out.
@@ -123,4 +99,4 @@ At the end of every job, and before stopping early, update the "Project log" sec
 
 ## 8. Report to the user
 
-Short: what landed, the test result with the command, faults still open and why, the next step. Questions follow the `go` skill's decision gates. Pushes, releases and other public actions need the user's order.
+Short: what landed, the test result with the command, faults still open and why, the next step. Questions follow the decision gates in `SKILL.md`. Pushes, releases and other public actions need the user's order.

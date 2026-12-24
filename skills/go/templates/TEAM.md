@@ -1,7 +1,7 @@
 # Team board: <job> (<date>)
 
 Goal: <one sentence>. Done when: <observable result>.
-Continue in a fresh session with: "read <this file> and continue with the lean programmers skill".
+Continue in a fresh session with: "read <this file> and continue with the lean go skill".
 Smoke check: <one fast command>. Full build: <command>. End test: <command or steps>.
 Cycle: 1 of 3
 

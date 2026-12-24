@@ -6,7 +6,7 @@ Start routine: read this file, `git log --oneline -10`, `git status`, run the sm
 Smoke check: <one fast command that proves the baseline works>.
 
 ## Rules
-- One subagent at a time. Haiku for mechanical work, Sonnet for code. Main session plans and reviews. Set the model on every spawn.
+- One subagent at a time. Haiku for mechanical work, the matching `lean:*` specialist for code. Main session sizes, plans and reviews.
 - Every "MISSING" claim lists the searches that came up empty. Every "done" lists the check command and its last output lines.
 - Checklist items only change status; never delete or reword them.
 - Per batch: compile + affected unit tests only, then commit. Expensive test once at the end, as a user would.

@@ -18,7 +18,7 @@ Follow the rules of the `go` skill in this plugin (roles, brief file, evidence f
 3. Write `BRIEF.md` next to the work (template: the `go` skill's `templates/BRIEF.md`) with:
    - goal and "done when"
    - the checklist table, filled
-   - batches: exact files each touches, which model runs it, what it checks (compile + affected unit tests), one commit each
+   - batches: exact files each touches, its level and which worker and model run it (`go` skill, section 1), what it checks (compile + affected unit tests), one commit each
    - the smoke check every session runs first, and the single end test and what it proves
    - what is out of scope or deferred, and why
    - public or irreversible actions the plan contains (pushes, PRs, releases, messages to others)
@@ -32,7 +32,7 @@ Follow the rules of the `go` skill in this plugin (roles, brief file, evidence f
 The user's OK (or their answers) is the go-ahead for everything in the brief, including the public actions listed there. Anything new that comes up and is public, irreversible or out of scope still needs a fresh OK.
 
 1. Write the user's answers into the brief.
-2. Run the batches with the `go` skill's rules: one subagent at a time, Haiku for mechanical work, Sonnet for code; Status updated after each batch.
+2. Run the batches with the `go` skill's rules: the worker and level planned for each batch, team mode where a batch is level 3; Status updated after each batch.
 3. Run the end test once; one fix batch for what it finds.
 4. Report: what landed (commit/PR ids), the test result, what is open. Short.
 

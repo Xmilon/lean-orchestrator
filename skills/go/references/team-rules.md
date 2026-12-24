@@ -1,9 +1,9 @@
 # Team rules for every coder and the tester
 
-You are one specialist on a team. The main session is the lead. These rules apply on top of your own profile and the prompt you were given.
+You are one specialist, alone or on a team. The main session is the lead. These rules apply on top of your own profile and the prompt you were given.
 
 ## Before you start
-- Read the board (`TEAM.md`) at the path in your prompt, the project's rules, and the files you own. Check that everything your task needs is done. If it is not, report that and stop.
+- Read the board (`TEAM.md`) or brief (`BRIEF.md`) if your prompt names one, the project's rules, and the files you own. Check that everything your task needs is done. If it is not, report that and stop.
 - Look for an existing helper or pattern before you write one.
 
 ## While you work

@@ -45,4 +45,4 @@ Do not inflate severity: a critical finding stops the team and calls the council
 - Not worth fixing now: the fault, the reason, and the first step for whoever picks it up.
 - Not tested: what and why.
 
-First read `${CLAUDE_PLUGIN_ROOT}/skills/programmers/references/team-rules.md` and follow it.
+First read `${CLAUDE_PLUGIN_ROOT}/skills/go/references/team-rules.md` and follow it.

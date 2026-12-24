@@ -4,7 +4,7 @@ A Claude Code skill for doing large, multi-phase coding work (ports, audits, ref
 
 Born from a long mod-porting project where usage drained in hours. These habits cut it to something that lasts:
 
-- **Main session orchestrates, cheap workers do the work.** One subagent at a time; Haiku for mechanical jobs, Sonnet for code.
+- **Main session orchestrates, the right worker does the work.** It sizes each task and spends tokens only where a mistake is costly: Haiku for mechanical jobs, one specialist for code, a team with a tester when it matters.
 - **State in a brief file, not the chat.** Fresh session per phase: "read BRIEF.md and continue".
 - **Check before you build, and make "missing" prove itself.** A cheap pass finds what already exists; every "missing" claim needs the searches that came up empty. Most "gaps" in our run already existed.
 - **Batch the work, test once.** Compile + unit tests per batch; the expensive test (in-game/UI/e2e) once at the end. One representative per repeated mechanism.
@@ -29,7 +29,7 @@ The biggest single saving was the re-check of "missing" claims: it removed most 
 The skill is instructions, not code. When it loads, Claude:
 1. Writes a brief file (goal, rules, checklist, Status) instead of keeping state in the chat.
 2. Sends a cheap read-only pass to fill the checklist, then re-checks every "missing" item with evidence.
-3. Cuts the work into batches and runs one subagent at a time (Haiku for mechanical, Sonnet for code); each batch only compiles and runs its own unit tests.
+3. Cuts the work into batches, sizes each one (see "Who gets called") and gives it to the matching worker; each batch only compiles and runs its own unit tests.
 4. Runs the expensive test once at the end and fixes what it finds in one batch.
 5. Moves to a fresh session ("read BRIEF.md and continue") when the chat gets long, instead of dragging the history along.
 
@@ -42,22 +42,30 @@ As a plugin:
 /plugin install lean@lean-orchestrator
 ```
 
-The plugin is the recommended way: `/lean:programmers` needs the coder profiles in `agents/`, which a copy of `skills/` alone does not include.
+The plugin is the recommended way: `/lean:go` uses the coder profiles in `agents/`, which a copy of `skills/` alone does not include.
 
 ## Use
 
-Four slash commands:
+Three slash commands:
 
 | Command | What it does |
 |---|---|
-| `/lean:go <task>` | Starts working right away with the lean rules. Also loads by itself when you say things like "my usage drains fast, do this cheaper". |
+| `/lean:go <task>` | Starts working right away. The main session decides who each task needs: itself, a cheap worker, one specialist coder, or a team with a tester. Also loads when you say "pull up the coders", "pull up the programmers" or "my usage drains fast, do this cheaper". |
 | `/lean:council <question>` | For hard decisions: 4-6 subagents with different roles and personalities (always a skeptic, a pragmatist and a researcher, plus architect, ...) give independent positions, the researcher verifies the facts, they debate in `COUNCIL.md`, and the main chat asks you their questions. Ends with a decision, the dissent, and what stayed unknown. Also loads by itself for complex either/or calls. |
-| `/lean:programmers <task>` | A team of specialist coders led by the main session, with a tester. Also loads when you say "pull up the coders" or "pull up the programmers". See below. |
 | `/lean:plan <task>` | Plans first: cheap check pass, `BRIEF.md` with batches and the end test, up to 3 questions. Stops. On your OK it runs the plan with the lean rules. Only runs when you type it. |
 
 Continue later in a fresh session with: "read BRIEF.md and continue".
 
-## The programmers
+## Who gets called
+
+| Level | When | Who |
+|---|---|---|
+| 0 | a few tool calls settle it | main session |
+| 1 | mechanical or well specified | one cheap worker |
+| 2 | one specialty, real judgement | one specialist |
+| 3 | specialties that depend on each other, or a costly mistake (security, user data, a release) | a team with a tester, and the council for critical findings |
+
+The level is set per task, and goes up or down as the work shows what it needs. You can always name a coder or a model yourself.
 
 | Coder | Works on | Default model |
 |---|---|---|
@@ -71,20 +79,22 @@ Continue later in a fresh session with: "read BRIEF.md and continue".
 | systems | concurrency, native code, builds, CI | Opus |
 | tester | proving the work, finding faults | Sonnet |
 
+How a team (level 3) works:
+
 1. The main session splits the job into tasks on a board (`TEAM.md`), with an owner, files and dependencies for each. It calls only the coders the job needs.
 2. Tasks that need each other run in order. Independent ones run side by side, at most 3 at once. Coders can start helpers of their own and message the main session or each other.
 3. The tester picks tests that fit the change. Clear bugs go straight back to their coder.
 4. Something critical goes through the main session to the council. Its decision becomes new tasks, and the cycle starts again, at most 3 times before you are asked.
 5. The project's README gets a "Project log": what went wrong and how it was fixed, what to overlook, what to skip, known faults left open with the reason, and how to continue. Unfixed security holes are told to you and kept out of public files.
 
-A team uses more tokens than `/lean:go`, because several agents run and some use Opus. Use `go` when one worker at a time is enough.
+A team uses more tokens than a single worker, because several agents run and some use Opus. That is why only level 3 work gets one.
 
 ## Project log
 
-Last updated: 2026-12-24, version 0.6.0. Tested with Claude Code 2.1.358: loading, both trigger phrases, helpers, messages between coders, and one small job with two parallel coders, the tester, a fix and the README log.
+Last updated: 2026-12-24, version 0.7.0. Tested with Claude Code 2.1.358. On 0.7.0: loading, "pull up the coders", the level chosen for six sample jobs (dry run), and one level 0 fix. On 0.6.0, before the team became part of `/lean:go`: helpers, messages between coders, and one small job with two parallel coders, the tester, a fix and the README log.
 
 ### What went wrong and how it was fixed
-- **One refused shell command stopped a coder and the tester from running any test.** Cause: they chained many commands into one call, and the rule said to stop when refused. Fix: one simple command per call, and allowed checks still have to run (`skills/programmers/references/team-rules.md`).
+- **One refused shell command stopped a coder and the tester from running any test.** Cause: they chained many commands into one call, and the rule said to stop when refused. Fix: one simple command per call, and allowed checks still have to run (`skills/go/references/team-rules.md`).
 - **A major fix was not retested by the tester.** Fix: the tester is now resumed after major fixes too.
 - **Coders started together don't know each other's agent id.** Fix: the lead writes the ids on the board right after starting them.
 
@@ -93,7 +103,7 @@ Last updated: 2026-12-24, version 0.6.0. Tested with Claude Code 2.1.358: loadin
 - `claude plugin validate` warns about a missing icon, author and marketplace description.
 
 ### Known gaps
-- **The full loop from a critical finding to the council and back has not been run on a real job.** Reason: the test job had no critical fault. To continue: run `/lean:programmers` on a project with a planted data-loss bug and check that `COUNCIL.md` and new tasks on the board appear.
+- **The full loop from a critical finding to the council and back has not been run on a real job.** Reason: the test job had no critical fault. To continue: run `/lean:go` on a project with a planted data-loss bug and check that `COUNCIL.md` and new tasks on the board appear.
 - **The two rule fixes above were made after the test job** and have not been run again.
 
 ## License
