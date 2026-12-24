@@ -1,6 +1,6 @@
 ---
 name: council
-description: Convene a small council of subagents with different roles and personalities (always a skeptic, a pragmatist and a fact-checking researcher, plus e.g. an architect or user advocate) to debate a hard decision and agree on an approach, verifying the facts it rests on and asking the user questions through the main chat when needed. Use when the user asks for a council, a debate, a panel or "several opinions", or when lean work hits a complex, costly-to-reverse decision (architecture, data model, big either/or) with no clear answer. Not for routine work.
+description: Convene a small council of subagents with different roles and personalities (always a skeptic, a pragmatist and a fact-checking researcher, plus e.g. an architect or user advocate) to debate a hard decision and agree on an approach, verifying the facts it rests on and asking the user questions through the main chat when needed. Use when the user says "pull up the council" or asks for a council, a debate, a panel or "several opinions", or when the lean programmers' tester finds something critical, or when lean work hits a complex, costly-to-reverse decision (architecture, data model, big either/or) with no clear answer. Not for routine work.
 argument-hint: "<question or task to decide>"
 ---
 
@@ -15,6 +15,7 @@ A council costs roughly one subagent run per member per round. Use it for decisi
 - **Main session = chair.** Frames the question, picks the members, relays the user's answers, writes the record, makes the final call with the user. It does not argue a side.
 - **Members = subagents**, 4 by default and at minimum, 6 at most. Sonnet (judgement needed; Haiku is too weak here). Read-only tools (`Read, Grep, Glob`); the Researcher always gets web search and fetch too, others only if the question needs it. Members never edit project files.
 - **Round 1 runs in parallel**: members are independent and read-only, and independent first opinions are the point (seeing each other first anchors them). Later rounds resume the same members via `SendMessage` (they keep their context; no re-read).
+- **Called by the programmers' tester:** the Frame is the finding (steps, evidence, suspected cause), and the coder who owns the faulty code is resumed as the Domain expert, read-only. The decision goes back to `TEAM.md` as fix tasks plus what the tester must recheck.
 - **Record:** `COUNCIL.md` next to the brief. The chair writes it; members only return reports.
 
 ## 1. Frame (chair, no subagents yet)

@@ -118,6 +118,8 @@ Stop and ask the user only for: public/irreversible actions they have not alread
 
 Hard, costly-to-reverse decision with no clear answer (architecture, data model, big either/or), or the user asks for one: run `/lean:council` (4-6 role-played Sonnet members, one of them a fact-checking Researcher, debate in `COUNCIL.md`; the main session chairs and relays questions). Not for routine calls.
 
+Work that needs several specialists (security, performance, rendering, ...), or the user asks for the coders or programmers: use `/lean:programmers`. It allows parallel coders under its own rules.
+
 ## 12. Reply style
 
 Terse. Answer first. Status updates in one or two lines. No recaps of what the user just read.
