@@ -22,6 +22,9 @@ Status: todo / running / blocked / done / failed. "Done" needs the check and its
 | Id | Severity | What, and steps to reproduce | Owner | Decision (fix / council / log) | Status |
 |---|---|---|---|---|---|
 
+## Failed attempts
+- <task>: <what was tried, why it failed>
+
 ## Decisions
 - <date> <decision, why, link to COUNCIL.md if there was one>
 

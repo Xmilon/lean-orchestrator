@@ -22,7 +22,8 @@ Pick coders and models from the table in `SKILL.md`, section 1. A task that span
 
 1. Read the project's rules and its README, including any "Project log" section: it says what to skip and what failed before.
 2. Write `TEAM.md` next to the work from `../templates/TEAM.md`. If one exists, continue from it. Keep it out of commits unless the user wants it there.
-3. Split the job into tasks. Each has one owner, the files it owns, a "done when" with a check command, and what it needs first.
+3. Split the job into tasks. Each has one owner, the files it owns, a "done when" with a check command, and what it needs first. "Done when" lists the behaviors a user could check, each pass or fail ("drag fills the whole rectangle", not "fill tool works"). Say what must be true, not how to build it.
+   For the costliest tasks, ask the tester to review those lines before any code is written: is something missing, untestable or misread? Resume the same tester for the real test.
 4. Group tasks into waves by the Needs column:
 
 | Situation | Order |
@@ -56,7 +57,9 @@ Report in at most 15 lines.
 - **One heavy build at a time.** One coder per wave may run the full build; the others use a light check (typecheck, lint, a single test).
 - **Worktrees** (`isolation: "worktree"`) only when files must overlap or a broken build would block a neighbour. The lead merges the branches, one by one.
 - **Helpers:** a coder may start its own subagents. The limits are in `team-rules.md`.
-- When a wave returns: check each claim that matters (the diff touches only owned files, the check output says pass), run the build once, update the board, commit each task as the project allows, start the next wave.
+- When a wave returns: check each claim that matters (the diff touches only owned files, the check output says pass), run the build and the existing tests once (new work must not break old work), update the board, commit each task as the project allows, start the next wave.
+- **Failed attempts** go on the board, one line each: what was tried and why it failed. The next coder reads them first.
+- **Everyone stuck on the same bug?** More coders won't help. Split the problem first: compare against a known-good version (older commit, reference tool, other platform) to find which part is wrong, then hand out the parts.
 - Follow-up on the same files: resume the same coder with `SendMessage`. It still has the context.
 
 ## 4. Communication
@@ -86,7 +89,7 @@ The lead checks that a critical finding reproduces before it calls anyone. Secur
 2. Run the `council` skill, with the tester's finding (steps, evidence, suspected cause) as the Frame. Resume the owning coder as the Domain expert seat, read-only. Ask for: the cause, the fix, what else has the same fault, and what the tester must check.
 3. Skip the council only if the cause and the fix are both proven and small. Say so on the board, and still retest.
 4. Turn the decision into new tasks on the board and run section 3 again.
-5. Resume the tester: the original failing steps first, then what the fix could have broken.
+5. Resume the tester: the original failing steps first, then what the fix could have broken. The fix leaves a test behind that fails without it, where the project has tests.
 6. Stop when no critical or major finding is open. After 3 cycles, or if the same fault returns twice, stop and give the user the state, the options and your recommendation.
 
 ## 7. Project log in the README

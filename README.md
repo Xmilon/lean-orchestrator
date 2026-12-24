@@ -101,9 +101,23 @@ Lessons come from real failures and from your corrections. A fault the tester fi
 
 The files stay on your machine and should hold no project names, code or secrets. Read, edit or delete them any time. This is written advice, not model training: it prevents known mistakes from repeating, and it does not make the model smarter.
 
+## Testing the plugin itself
+
+`evals/` holds five test cases: the right skill and team size for a request, no team for small or unrelated questions, and whether the tester finds planted faults. Run them after changing the plugin or when a new model comes out. Every run uses your plan or API budget.
+
+```
+claude plugin eval . --scaffold --runs 1 --ablation none --no-publish --allow-tools "Bash(python3:*)"
+```
+
+- Leave out `--runs 1 --ablation none` to compare with and without the plugin, three runs each.
+- When lean gets something wrong on real work, add that as a case.
+- With a new model, remove one rule at a time and run the suite again. Rules the model no longer needs only cost tokens.
+
+First results (2026-12-24, Sonnet): all five cases passed, one run each. Planted faults, three runs each way: 1.00 with the plugin, 0.83 without, at about 3 times the cost. That is a small sample on an easy case, so it is a hint and not proof.
+
 ## Project log
 
-Last updated: 2026-12-24, version 0.8.0. Tested with Claude Code 2.1.358. On 0.8.0: a user correction in one project was saved and applied by a coder in another project, in a new session. On 0.7.0: "pull up the coders", the level chosen for six sample jobs (dry run), and one level 0 fix. On 0.6.0, before the team became part of `/lean:go`: helpers, messages between coders, and one small job with two parallel coders, the tester, a fix and the README log.
+Last updated: 2026-12-24, version 0.9.0. Tested with Claude Code 2.1.358. On 0.9.0: the five cases in `evals/`. On 0.8.0: a user correction in one project was saved and applied by a coder in another project, in a new session. On 0.7.0: "pull up the coders", the level chosen for six sample jobs (dry run), and one level 0 fix. On 0.6.0, before the team became part of `/lean:go`: helpers, messages between coders, and one small job with two parallel coders, the tester, a fix and the README log.
 
 ### What went wrong and how it was fixed
 - **One refused shell command stopped a coder and the tester from running any test.** Cause: they chained many commands into one call, and the rule said to stop when refused. Fix: one simple command per call, and allowed checks still have to run (`skills/go/references/team-rules.md`).
@@ -119,6 +133,7 @@ Last updated: 2026-12-24, version 0.8.0. Tested with Claude Code 2.1.358. On 0.8
 
 ### Known gaps
 - **The full loop from a critical finding to the council and back has not been run on a real job.** Reason: the test job had no critical fault. To continue: run `/lean:go` on a project with a planted data-loss bug and check that `COUNCIL.md` and new tasks on the board appear.
+- **The 0.9.0 team rules (reviewing "done when" first, failed attempts on the board, splitting a shared bug) have not run on a real level 3 job.** To continue: watch the first one and check `TEAM.md`.
 - **It is not measured whether lessons improve results over time.** To continue: compare tester findings per job before and after a few weeks of use.
 - **Lessons from tester findings and council decisions have not been seen on a real job.** Only a user correction and a start-up problem have produced one so far.
 - **The first two rule fixes above were made after the test job** and have not been run again.
